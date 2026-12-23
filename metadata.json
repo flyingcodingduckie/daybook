@@ -1,0 +1,6 @@
+{
+  "name": "Daybook",
+  "description": "A serene personal journal, daily diary, and structured note-taking app with mood tracking, tags, calendar review, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

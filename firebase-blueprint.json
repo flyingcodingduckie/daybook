@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "JournalEntry": {
+      "title": "Journal Entry",
+      "description": "A personal daily diary or journal reflection belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional entry headline (0 to 160 characters)."
+        },
+        "body": {
+          "type": "string",
+          "description": "Journal reflection text body (0 to 20000 characters)."
+        },
+        "entryDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Calendar day formatted as YYYY-MM-DD."
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["RADIANT", "CALM", "GRATEFUL", "REFLECTIVE", "HEAVY", "ENERGIZED"],
+          "description": "Recorded emotional mood for the entry."
+        },
+        "weather": {
+          "type": "string",
+          "enum": ["NONE", "SUNNY", "CLOUDY", "RAINY", "WINDY", "NIGHT"],
+          "description": "Optional weather tag for the day."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the entry is bookmarked as a favorite."
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Cached word count of title and body."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "body",
+        "entryDate",
+        "mood",
+        "weather",
+        "tags",
+        "starred",
+        "wordCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A quick or structured personal note or checklist belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional note headline (0 to 160 characters)."
+        },
+        "body": {
+          "type": "string",
+          "description": "Note body text (0 to 20000 characters)."
+        },
+        "noteType": {
+          "type": "string",
+          "enum": ["TEXT", "CHECKLIST"],
+          "description": "Whether the note is freeform text or an interactive checklist."
+        },
+        "checklistItems": {
+          "type": "array",
+          "description": "Up to 50 checklist item maps with text (string) and checked (boolean)."
+        },
+        "colorTint": {
+          "type": "string",
+          "enum": ["CREAM", "SAGE", "CLAY", "OCHRE", "SLATE"],
+          "description": "Stationery paper tint for the note card."
+        },
+        "folder": {
+          "type": "string",
+          "description": "Optional category or folder label (0 to 40 characters)."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the top."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the note is archived."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "body",
+        "noteType",
+        "checklistItems",
+        "colorTint",
+        "folder",
+        "tags",
+        "pinned",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/entries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/JournalEntry"
+      },
+      "description": "Private daily journal and diary entries owned by userId."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/Note"
+      },
+      "description": "Private notes and checklists owned by userId."
+    }
+  }
+}

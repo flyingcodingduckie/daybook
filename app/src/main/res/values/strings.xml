@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Daybook</string>
+    <string name="tagline">Your quiet space for daily reflections and lasting notes.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="new_entry">New entry</string>
+    <string name="new_note">New note</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="sign_out">Sign out</string>
+    <string name="retry">Retry</string>
+    <string name="search_hint">Search entries, notes, or tags…</string>
+    <string name="privacy_note">Private to your Google account and synced securely.</string>
+    <string name="empty_journal_title">Begin your first page</string>
+    <string name="empty_journal_body">Capture a thought, a quiet moment, or how today feels. Every entry is saved privately to your Daybook.</string>
+    <string name="empty_notes_title">No notes yet</string>
+    <string name="empty_notes_body">Jot down quick ideas, checklists, reading lists, or structured thoughts you want to keep close.</string>
+    <string name="empty_calendar_title">A quiet day</string>
+    <string name="empty_calendar_body">No journal entries were written on this date yet.</string>
+</resources>
